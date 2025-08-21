@@ -9,7 +9,12 @@ S3_BUCKET = os.getenv("MEDIA_BUCKET", "social-media-lab-bucket")
 REGION = os.getenv("AWS_REGION", "us-east-1")
 s3 = boto3.client("s3", region_name=REGION)
 
+
+
 app = FastAPI(title="posts-svc")
+
+@app.get("/health")
+def health(): return {"ok": True}
 
 class CreatePost(BaseModel):
     authorId: str

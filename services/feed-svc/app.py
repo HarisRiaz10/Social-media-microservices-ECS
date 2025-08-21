@@ -6,6 +6,9 @@ import itertools
 
 app = FastAPI(title="feed-svc")
 
+@app.get("/health")
+def health(): return {"ok": True}
+
 @app.get("/feed/{user_id}")
 def feed(user_id: str, limit: int = Query(20, ge=1, le=100)):
     u = users_tbl.get_item(Key={"userId": user_id}).get("Item")

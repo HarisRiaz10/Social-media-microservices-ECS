@@ -6,6 +6,9 @@ from shared.utils.ids import new_id, now_iso
 
 app = FastAPI(title="users-svc")
 
+@app.get("/health")
+def health(): return {"ok": True}
+
 class CreateUser(BaseModel):
     handle: str
     name: str

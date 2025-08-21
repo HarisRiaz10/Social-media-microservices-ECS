@@ -3,12 +3,10 @@ import requests, streamlit as st
 st.set_page_config(page_title="Social App", layout="wide")
 st.title("Social Media (ECS Fargate)")
 
-# USERS_URL = st.secrets.get("USERS_URL","http://users-svc.local/process")  # will override later
-# POSTS_URL = st.secrets.get("POSTS_URL","http://posts-svc.local")
-# FEED_URL  = st.secrets.get("FEED_URL","http://feed-svc.local")
-USERS_URL = "USERS_URL","http://users-svc.local/process"  # will override later
-POSTS_URL = "POSTS_URL","http://posts-svc.local"
-FEED_URL  = "http://feed-svc.local"
+USERS_URL = st.secrets.get("USERS_URL","http://users-svc.local/process")  # will override later
+POSTS_URL = st.secrets.get("POSTS_URL","http://posts-svc.local")
+FEED_URL  = st.secrets.get("FEED_URL","http://feed-svc.local")
+
 tab1, tab2, tab3 = st.tabs(["Users","Posts","Feed"])
 
 with tab1:
