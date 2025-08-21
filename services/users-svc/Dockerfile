@@ -1,8 +1,9 @@
 FROM python:3.11-slim
 WORKDIR /app
-COPY requirements.txt .
+COPY services/users-svc/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-ENV AWS_REGION=us-east-1 USERS_TABLE=Users
+COPY services/users-svc/ /app/
+COPY shared/utils /app/utils
+ENV PYTHONPATH=/app
 EXPOSE 8080
 CMD ["uvicorn","app:app","--host","0.0.0.0","--port","8080"]
