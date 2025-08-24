@@ -8,7 +8,7 @@ POSTS_URL = st.secrets.get("POSTS_URL","http://posts-svc.local")
 FEED_URL  = st.secrets.get("FEED_URL","http://feed-svc.local")
 
 tab1, tab2, tab3 = st.tabs(["Users","Posts","Feed"])
-
+st.caption(f"Using endpoints:\n• USERS_URL={USERS_URL}\n• POSTS_URL={POSTS_URL}\n• FEED_URL={FEED_URL}")
 with tab1:
     st.subheader("Create User")
     col1, col2 = st.columns(2)
@@ -18,7 +18,7 @@ with tab1:
         bio = st.text_area("Bio","Hello, world")
     if st.button("Create User"):
         r = requests.post(f"{USERS_URL}/users", json={"handle":handle,"name":name,"bio":bio})
-        st.json(r.json())
+        st.json(r)
 
 with tab2:
     st.subheader("Create Post")
